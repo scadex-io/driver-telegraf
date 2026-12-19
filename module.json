@@ -1,0 +1,12 @@
+{
+  "id": "io.scadex.driver.telegraf",
+  "name": "Telegraf",
+  "version": "1.0.0",
+  "vendor": "scadex.io",
+  "license": "Apache-2.0",
+  "sdkVersion": "1.9",
+  "bundle": "core",
+  "runsInTrial": true,
+  "assembly": "Scadex.Modules.Telegraf.dll",
+  "startsStopped": true
+}
