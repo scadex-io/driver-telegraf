@@ -509,7 +509,8 @@ public sealed class TelegrafLinkTests : IAsyncLifetime
         link.Ingest(Points("m x=1,y=2i"));
         Assert.True(await PublishedAsync(tags, good, 1));
         Assert.True(await PublishedAsync(tags, bad, 1));
-        await Task.Delay(50);
+        // A value is on the meter just after it is published.
+        await UntilAsync(() => link.Meter.Details(link.BoundTagIds, withMessages: true) is var seen && Equals(seen["good"].Value, 1L) && Equals(seen["bad"].Value, 1L));
 
         var details = link.Meter.Details(link.BoundTagIds, withMessages: true);
         Assert.Equal(1L, details["good"].Value);
